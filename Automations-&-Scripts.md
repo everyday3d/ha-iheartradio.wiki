@@ -340,6 +340,54 @@ data:
 
 ---
 
+## 📡 Cross-Platform Multi-Speaker Group Actions
+
+If you have a mix of smart speakers across rooms (like Sonos in the living room, Google Cast in the kitchen, and a workshop speaker), standard speaker grouping usually fails because each brand only talks to itself. 
+
+The integration includes native group broadcast actions that bridge across any brand or player platform in Home Assistant:
+
+### 1. `iheartradio.play_group`
+Resolves the live stream once and concurrently connects all target speakers to minimize playback delay, with optional per-speaker volume balancing:
+
+```yaml
+alias: "Multi-Room Radio Broadcast"
+action: iheartradio.play_group
+target:
+  entity_id:
+    - media_player.workshop_speaker
+    - media_player.kitchen_speaker
+    - media_player.living_room_sonos
+data:
+  station: "Z100"
+  volume_level: 0.35
+  volumes:
+    media_player.workshop_speaker: 0.60
+    media_player.kitchen_speaker: 0.25
+```
+
+| Parameter | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `target.entity_id` | list | **Yes** | Target `media_player` entities across any platform. |
+| `station` | string | **Yes** | Station query (name, call letters, or numeric ID). |
+| `stream_type` | string | Config | Audio stream format: `direct` (lowest latency) or `hls`. |
+| `volume_level` | float | None | Master baseline volume level (0.0 to 1.0) applied across all group speakers. |
+| `volumes` | map | None | Per-speaker volume mapping dictionary overriding master volume. |
+| `sync_start` | boolean | `true` | Concurrently dispatches stream connection requests to eliminate sequential delay. |
+
+---
+
+### 2. `iheartradio.stop_group`
+Stops or pauses active broadcast speakers in one click. If target entities are omitted, it automatically stops all speakers currently playing in any active group:
+
+```yaml
+alias: "Stop Whole-House Radio"
+action: iheartradio.stop_group
+data:
+  action: stop # or "pause"
+```
+
+---
+
 ## 🎵 Native `media_player.play_media` URI Support
 
 If you use third-party automations or integrations that call `media_player.play_media`, you can pass the native Home Assistant media URI directly:
