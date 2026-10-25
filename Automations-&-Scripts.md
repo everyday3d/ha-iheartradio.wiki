@@ -246,6 +246,71 @@ mode: single
 
 ---
 
+## 🌙 Dedicated Fade & Sleep Timer Actions
+
+Instead of writing complex automation loops with repeat steps and delays, the integration includes native volume fade and sleep timer actions. When my lively boxer co-pilot and I are ready to wrap up for the night or want the workshop music to gently wind down, these actions make it effortless.
+
+### 1. `iheartradio.fade_out`
+Smoothly transitions volume up or down over a specified duration, with an optional automatic pause when target volume reaches 0:
+
+```yaml
+alias: "Wrap Up Shop: 45-Second Fade Out"
+action: iheartradio.fade_out
+target:
+  entity_id: media_player.workshop_speaker
+data:
+  duration: 45
+  target_volume: 0.0
+  pause_on_finish: true
+  curve: "linear" # or "logarithmic"
+```
+
+| Parameter | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `target.entity_id` | string / list | **Yes** | Target media player(s). |
+| `duration` | integer | `30` | Transition time in seconds (1 to 1800). |
+| `target_volume` | float | `0.0` | Target volume level (0.0 to 1.0). |
+| `pause_on_finish` | boolean | `true` | Automatically pause playback when reaching 0.0 volume. |
+| `curve` | string | `"linear"` | Volume curve: `"linear"` or `"logarithmic"` (perceptual decay). |
+
+---
+
+### 2. `iheartradio.sleep_timer`
+Sets a countdown timer that keeps music playing and then automatically ramps down volume before pausing or stopping:
+
+```yaml
+alias: "Bedtime Radio Sleep Timer"
+action: iheartradio.sleep_timer
+target:
+  entity_id: media_player.bedroom_speaker
+data:
+  duration: 30 # minutes
+  fade_out: true
+  fade_duration: 60 # seconds
+  action: "pause" # or "stop"
+```
+
+| Parameter | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `target.entity_id` | string / list | **Yes** | Target media player(s). |
+| `duration` | integer | **Yes** | Total countdown in minutes (1 to 240). |
+| `fade_out` | boolean | `true` | Gradually ramp volume down before completion. |
+| `fade_duration` | integer | `60` | Duration of the final volume fade in seconds (5 to 600). |
+| `action` | string | `"pause"` | Final action: `"pause"` or `"stop"`. |
+
+---
+
+### 3. `iheartradio.cancel_fade`
+Cancels any active volume fade or sleep timer running on the specified speaker without altering current playback state:
+
+```yaml
+action: iheartradio.cancel_fade
+target:
+  entity_id: media_player.workshop_speaker
+```
+
+---
+
 ## 🎵 Native `media_player.play_media` URI Support
 
 If you use third-party automations or integrations that call `media_player.play_media`, you can pass the native Home Assistant media URI directly:
