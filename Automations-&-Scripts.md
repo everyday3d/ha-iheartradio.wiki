@@ -311,6 +311,35 @@ target:
 
 ---
 
+### 4. `iheartradio.announce` (Smart Audio Ducking)
+Whenever an important workshop alert fires (like a 3D print finishing or garage door motion), having Home Assistant blast speech over loud music or cut off the radio completely is frustrating. 
+
+This action solves that: it captures your current playing station and volume, smoothly ducks the radio down to a background level, speaks your announcement or plays a chime, and then automatically resumes your radio station and fades the volume right back up to normal!
+
+```yaml
+alias: "3D Print Finished Announcement"
+action: iheartradio.announce
+target:
+  entity_id: media_player.workshop_speaker
+data:
+  message: "Build plate clear! 3D print finished successfully."
+  duck_volume: 0.15 # lower radio to 15%
+  fade_duration: 2 # 2-second smooth transition
+```
+
+| Parameter | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `target.entity_id` | string / list | **Yes** | Target media player(s) where radio is streaming. |
+| `message` | string | Optional | Text to speak using Home Assistant text-to-speech. |
+| `media_content_id` | string | Optional | Audio chime URL or local media path (e.g. `/local/chime.mp3`). |
+| `duck_volume` | float | `0.15` | Temporary background volume level (0.0 to 1.0) during speech. |
+| `fade_duration` | integer | `2` | Seconds to transition volume down and up (1 to 10). |
+| `wait_time` | integer | Auto | Speech duration hold time. If omitted, estimated automatically from message length. |
+| `tts_engine` | string | Auto | Specific TTS entity (e.g. `tts.piper`). If omitted, uses default TTS engine. |
+| `announce_player` | string | Target | Optional different speaker for the announcement audio. |
+
+---
+
 ## 🎵 Native `media_player.play_media` URI Support
 
 If you use third-party automations or integrations that call `media_player.play_media`, you can pass the native Home Assistant media URI directly:
