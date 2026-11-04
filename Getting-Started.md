@@ -16,20 +16,22 @@ Here is the complete step-by-step walkthrough.
 
 ## 📦 Installation Methods
 
-### Method 1: HACS (Recommended)
+### Method 1: HACS (Official Integration — Recommended)
 
 HACS makes updating and managing custom integrations effortless.
 
 1. Open **HACS** from your Home Assistant sidebar.
-2. In the search bar at the top, type `iHeartRadio`.
-   > *Note: If the integration has just recently been published to HACS, you can add it via **Custom repositories**:*
-   > - Click the three dots in the top right corner ➔ **Custom repositories**.
-   > - Enter Repository URL: `https://github.com/everyday3d/ha-iheartradio`.
-   > - Select Category: **Integration**.
-   > - Click **Add**.
+2. In the search bar at the top, type `iHeartRadio` and select it from the list.
 3. Click on the **iHeartRadio** card and click **Download** in the bottom right corner.
 4. Restart Home Assistant:
    - Go to **Developer Tools** ➔ **YAML** ➔ click **Restart**.
+
+> [!TIP]
+> **Custom Repository Fallback**: If your Home Assistant instance's local HACS index has not refreshed yet to include the new default catalog listing, you can add it manually via custom repositories:
+> 1. Click the three dots in the top right corner ➔ **Custom repositories**.
+> 2. Enter Repository URL: `https://github.com/everyday3d/ha-iheartradio`.
+> 3. Select Category: **Integration**.
+> 4. Click **Add**, select **iHeartRadio**, and click **Download**.
 
 ---
 
